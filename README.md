@@ -20,6 +20,8 @@ The local server listens on `http://localhost:4321`.
 ```bash
 pnpm astro check
 pnpm build
+pnpm test:site
+pnpm test:lighthouse
 pnpm preview
 ```
 
