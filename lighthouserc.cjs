@@ -2,7 +2,7 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: "./dist",
-      numberOfRuns: 1,
+      numberOfRuns: 3,
       url: [
         "http://localhost/",
         "http://localhost/install/",
@@ -13,6 +13,7 @@ module.exports = {
       },
     },
     assert: {
+      aggregationMethod: "median",
       assertions: {
         "categories:performance": ["error", { minScore: 0.9 }],
         "categories:accessibility": ["error", { minScore: 0.95 }],
