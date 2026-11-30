@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:site": "node scripts/verify-static-site.mjs",
-    "test:lighthouse": "lhci autorun --config=./lighthouserc.cjs"
+    "test:lighthouse": "lhci autorun --config=./lighthouserc.cjs",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

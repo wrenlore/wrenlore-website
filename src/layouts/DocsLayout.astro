@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  navigation: CollectionEntry<'docs'>[];
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { entry, navigation, headings } = Astro.props;
+const sections = ['Install', 'Integrate', 'Identity', 'Operate', 'Use'];
+const shortCommit = entry.data.sourceCommit.slice(0, 7);
+const sourceUrl = `https://github.com/wrenlore/wrenlore/blob/${entry.data.sourceCommit}/${entry.data.sourcePath}`;
+const canonical = `/docs/${entry.data.slug}/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: new URL(canonical, Astro.site),
+  isPartOf: { '@type': 'WebSite', name: 'WrenLore', url: new URL('/', Astro.site) },
+  codeRepository: 'https://github.com/wrenlore/wrenlore',
+};
+---
+<BaseLayout title={`${entry.data.title} | WrenLore Docs`} description={entry.data.description} canonical={canonical} schema={schema}>
+  <Header />
+  <main class="docs-shell shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <a class="docs-home-link" href="/docs/">WrenLore Docs</a>
+      {sections.map((section) => {
+        const items = navigation.filter((item) => item.data.section === section);
+        if (!items.length) return null;
+        return <div class="docs-nav-group">
+          <strong>{section}</strong>
+          {items.map((item) => <a href={`/docs/${item.data.slug}/`} aria-current={item.id === entry.id ? 'page' : undefined}>{item.data.title}</a>)}
+        </div>;
+      })}
+    </aside>
+
+    <article class="docs-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">WrenLore</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>{entry.data.title}</span></nav>
+      <p class="eyebrow">{entry.data.section}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="docs-deck">{entry.data.description}</p>
+      <div class="docs-source">Published from the canonical <a href={sourceUrl}>WrenLore core documentation</a> at <code>{shortCommit}</code>.</div>
+      <div class="docs-prose"><slot /></div>
+    </article>
+
+    {headings.some((heading) => heading.depth === 2) && <aside class="docs-on-page" aria-label="On this page">
+      <strong>On this page</strong>
+      {headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+    </aside>}
+  </main>
+  <Footer />
+</BaseLayout>

@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out canonical product documentation
+        uses: actions/checkout@v4
+        with:
+          repository: wrenlore/wrenlore
+          path: wrenlore-core
       - uses: pnpm/action-setup@v4
         with:
           version: 10.32.1
@@ -21,6 +26,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Verify published docs match WrenLore core
+        run: pnpm docs:check
+        env:
+          WRENLORE_CORE_DIR: ${{ github.workspace }}/wrenlore-core
       - run: pnpm astro check
       - run: pnpm build
       - name: Verify generated routes and SEO metadata

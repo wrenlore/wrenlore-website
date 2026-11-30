@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const entries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const sections = ['Install', 'Integrate', 'Identity', 'Operate', 'Use'];
+const title = 'WrenLore documentation | Install, integrate and operate';
+const description = 'Install and operate WrenLore, connect AI agents through MCP, configure identity providers, and recover complete deployments.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'WrenLore documentation',
+  description,
+  url: new URL('/docs/', Astro.site),
+  hasPart: entries.map((entry) => ({
+    '@type': 'TechArticle',
+    name: entry.data.title,
+    url: new URL(`/docs/${entry.data.slug}/`, Astro.site),
+  })),
+};
+---
+<BaseLayout title={title} description={description} canonical="/docs/" schema={schema}>
+  <Header />
+  <main>
+    <section class="page-hero docs-index-hero"><div class="shell narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">WrenLore</a><span>/</span><span>Docs</span></nav>
+      <p class="eyebrow">Documentation</p>
+      <h1>Run WrenLore without guessing.</h1>
+      <p class="lead">The public product documentation, published from the same repository as the software. Start with deployment, then go as deep as your installation needs.</p>
+    </div></section>
+
+    <section class="section shell docs-index-grid">
+      {sections.map((section) => {
+        const items = entries.filter((entry) => entry.data.section === section);
+        if (!items.length) return null;
+        return <div class="docs-index-section">
+          <p class="eyebrow">{section}</p>
+          <div class="docs-card-grid">
+            {items.map((entry) => <a class="docs-card" href={`/docs/${entry.data.slug}/`}>
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.description}</p>
+              <span>Read the guide →</span>
+            </a>)}
+          </div>
+        </div>;
+      })}
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
