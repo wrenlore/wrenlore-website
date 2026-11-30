@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:site": "node scripts/verify-static-site.mjs",
+    "test:lighthouse": "lhci autorun --config=./lighthouserc.cjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -33,6 +35,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "0.16.1",
+    "cheerio": "1.2.0",
     "tw-animate-css": "^1.4.0",
     "typescript": "^6.0.2"
   }
