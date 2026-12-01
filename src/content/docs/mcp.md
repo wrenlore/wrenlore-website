@@ -5,7 +5,7 @@ slug: "mcp"
 section: "Integrate"
 order: 30
 sourcePath: "docs/MCP.md"
-sourceCommit: "12bd6ac4deb82fad8851db69aeab5947b4a19d68"
+sourceCommit: "06d6b7cc1b4ff760b4323de6b1cce7273988060f"
 ---
 
 WrenLore exposes a Streamable HTTP MCP server at `/mcp`. Agents act on behalf of

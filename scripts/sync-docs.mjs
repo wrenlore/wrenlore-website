@@ -73,6 +73,15 @@ const documents = [
     description: "Protect a WrenLore installation before upgrades, roll back safely and prove a complete restore.",
   },
   {
+    source: "docs/user-guide/collections.md",
+    target: "collections.md",
+    slug: "collections",
+    section: "Use",
+    order: 65,
+    title: "Use structured Collections",
+    description: "Create page-backed records, configure typed properties and Table views, group results, add summaries and import or export safely.",
+  },
+  {
     source: "docs/user-guide/page-history.md",
     target: "page-history.md",
     slug: "page-history",
@@ -90,6 +99,7 @@ const internalLinks = new Map([
   ["docs/OPERATIONS.md", "/docs/operations/"],
   ["docs/SAML_ENTRA_SETUP.md", "/docs/authentication/entra-saml/"],
   ["docs/SOCIAL_LOGIN_SETUP.md", "/docs/authentication/social-login/"],
+  ["docs/user-guide/collections.md", "/docs/collections/"],
   ["docs/user-guide/page-history.md", "/docs/page-history/"],
   ["README-deploy.md", "/docs/deployment/"],
 ]);
