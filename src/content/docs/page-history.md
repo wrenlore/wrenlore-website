@@ -5,7 +5,7 @@ slug: "page-history"
 section: "Use"
 order: 70
 sourcePath: "docs/user-guide/page-history.md"
-sourceCommit: "12bd6ac4deb82fad8851db69aeab5947b4a19d68"
+sourceCommit: "06d6b7cc1b4ff760b4323de6b1cce7273988060f"
 ---
 
 ## Why a saved edit may not appear yet

@@ -434,67 +434,75 @@ export const seoPages = [
 },
 {
   "slug": "notion-alternative",
-  "title": "A self-hosted Notion alternative for your company handbook",
-  "metaTitle": "WrenLore vs Notion: a handbook for 100–200 people",
-  "description": "Compare Notion and WrenLore as a company handbook grows from 100 to 200 colleagues: licence costs, access, assistant use and who runs the service.",
-  "intro": "A project board tells you that a purchase is waiting for approval. The handbook tells you who can approve it. If people need both in one workspace, Notion has a strong case. If the missing piece is a handbook everyone can read, compare the cost of giving everyone a seat.",
-  "problem": "Five teams start writing. Who else needs to read?",
+  "title": "A self-hosted Notion alternative for knowledge and structured records",
+  "metaTitle": "WrenLore vs Notion: pages, Collections and self-hosting",
+  "description": "Compare Notion and WrenLore for company knowledge and structured records: typed properties, filtered and grouped tables, agents, access and self-hosting.",
+  "intro": "Notion combines documents with a broad work platform. WrenLore now combines governed pages with focused Table Collections. The useful question is how much structure your team needs, and how much product surface you want to operate.",
+  "problem": "A maintained procedure, a working register, or both?",
+  "screenshot": {
+    "src": "/screenshots/wrenlore-collections-delivery-register.jpg",
+    "alt": "WrenLore Delivery register Collection grouped by delivery status with formatted estimates and summaries",
+    "caption": "A page-backed Delivery register in WrenLore: typed properties, grouped rows, direct sorting and full-result summaries."
+  },
   "points": [
     {
-      "title": "100 colleagues",
-      "body": "Five teams of twenty start with procedures they use every week: incoming deliveries, returns and purchase approvals."
+      "title": "Pages for the explanation",
+      "body": "Policies, operating procedures, decisions and incident notes keep their document shape, comments, permissions and history."
     },
     {
-      "title": "130 colleagues",
-      "body": "Thirty managers join. They want to check the same instructions as their teams, even if they rarely edit a page."
+      "title": "Collections for the register",
+      "body": "Track deliveries, suppliers, research or approvals with typed properties, filters, sorting, Select or Status grouping and column summaries."
     },
     {
-      "title": "200 colleagues",
-      "body": "Engineering adds inspection notes, accounting explains expenses, controlling documents approvals and ESG records how figures are collected."
+      "title": "One record, still a page",
+      "body": "A Collection row opens into an ordinary WrenLore page when the record needs context, discussion, attachments or a longer working note."
     },
     {
-      "title": "What happens to the bill?",
-      "body": "WrenLore has no per-user software licence fee at any of these sizes. Hosting, backups, updates and any optional AI service are still your responsibility."
+      "title": "The operator keeps control",
+      "body": "The application, PostgreSQL data and files run in your environment. There is no per-user WrenLore licence fee."
     }
   ],
   "deepDive": [
     {
-      "eyebrow": "Licence costs",
-      "title": "What would 100, 130 or 200 Notion members cost?",
+      "eyebrow": "Try the Collection",
+      "title": "Open the Delivery register and change the way it is grouped",
       "body": [
-        "At the displayed US list rates of $10 per seat per month for Plus and $20 for Business, 100 paid members work out to $12,000 or $24,000 per year. At 130 members: $15,600 or $31,200. At 200: $24,000 or $48,000.",
-        "These are annualised illustrations at the rates checked on 26 November 2026, before tax or discounts. They assume paid workspace members rather than guests invited to particular pages. Check your billing interval and whether you need Business for company sign-in via SAML."
+        "The public demo includes a Delivery register with Number and Status properties. Sort from a column heading, resize or reorder a column, group records by delivery status and add a summary from the footer or the column context menu.",
+        "The Table is intentionally focused. WrenLore does not add Calendar, Kanban and project-management modes simply to make the feature list longer."
       ],
-      "bullets": [],
+      "bullets": [
+        "Text, Number, Select, Status, Date and single-Person properties",
+        "Filters, direct three-state sorting and Select or Status grouping",
+        "Full filtered-result and per-group summaries",
+        "CSV preview with a loss report and round-trippable canonical archives"
+      ],
       "link": {
-        "label": "Check Notion pricing",
-        "href": "https://www.notion.com/pricing"
+        "label": "Try Collections in the editable demo",
+        "href": "https://demo.wrenlore.com/"
       }
     },
     {
-      "eyebrow": "Access and AI",
-      "title": "Who can approve this purchase?",
+      "eyebrow": "Human and agent work",
+      "title": "Inspect in the Table. Let a scoped agent handle the repetitive updates.",
       "body": [
-        "In WrenLore, a colleague signs in with their company account and lands in the default space. An administrator can add them to a department group. Keep sensitive pages restricted, even when the rest of the handbook is shared.",
-        "A colleague can ask a connected assistant to find the procedure using only pages they can read. Give it read-only access for lookups. If an authorised editor uses it to update a page, the history identifies the person and the assistant."
+        "The browser Table is the human inspection and correction surface. Scoped MCP connections can inspect a Collection, run the same permission-aware query and make revision-safe structured writes.",
+        "WrenLore checks access before filtering, sorting, grouping, pagination or aggregation. A saved view changes presentation; it never becomes a permission boundary."
       ],
-      "bullets": [],
       "link": {
-        "label": "Explore the sample handbook",
-        "href": "/demo/"
+        "label": "See how agent access works",
+        "href": "/agent-wiki-access/"
       }
     },
     {
-      "eyebrow": "Service and support",
-      "title": "Who looks after the handbook?",
+      "eyebrow": "Where Notion remains broader",
+      "title": "Keep the workflows that depend on Notion's work-platform surface",
       "body": [
-        "Notion runs the hosted service. With WrenLore, you choose where the handbook lives, including a server in Europe, and your team handles upgrades and recovery. If you connect an external AI provider, check where it processes the content you send.",
-        "Anyone can report a WrenLore product issue on GitHub at any time. Reports are reviewed manually, without a guaranteed response time. WrenLore Services plans to offer email support."
+        "Notion remains the broader product for relations, formulas, rollups, forms, database automations and multiple project-oriented layouts. WrenLore v0.2.0 ships one deliberate Table surface instead.",
+        "Before moving, list the actual database behaviours your teams use. A flat or grouped operational register is a good Collections fit. A connected application built from relations, formulas and automations is not the same migration."
       ],
-      "bullets": [],
       "link": {
-        "label": "WrenLore product support on GitHub",
-        "href": "https://github.com/wrenlore/wrenlore/issues"
+        "label": "Read the Collections guide",
+        "href": "/docs/collections/"
       }
     }
   ],
@@ -502,9 +510,19 @@ export const seoPages = [
   "comparisonLabel": "Notion",
   "comparison": [
     {
-      "label": "Best reason to stay",
-      "wrenlore": "A shared handbook you operate without seat fees",
-      "conventional": "Databases, project boards and documents in one workspace"
+      "label": "Knowledge",
+      "wrenlore": "Governed pages, permissions, history and self-hosted search",
+      "conventional": "Documents inside a broader hosted workspace"
+    },
+    {
+      "label": "Structured records",
+      "wrenlore": "Page-backed Table Collections with typed fields, filters, groups and summaries",
+      "conventional": "Databases with relations, formulas, rollups, forms and many layouts"
+    },
+    {
+      "label": "Agent access",
+      "wrenlore": "Scoped MCP tokens with live user permissions and revision-safe writes",
+      "conventional": "Notion API and integrations"
     },
     {
       "label": "Operations",
@@ -513,13 +531,18 @@ export const seoPages = [
     }
   ],
   "limitations": [
-    "Stay with Notion if your teams run projects using database views, relations, formulas or automations. Moving written procedures does not recreate those workflows.",
-    "If nobody owns backups and updates, a hosted service may cost less overall."
+    "Stay with Notion for workflows that depend on relations, formulas, rollups, forms, database automations, Calendar, Timeline, Gallery or Kanban views.",
+    "Collections is online-only and Table-only. WrenLore does not provide an offline client or local sync engine.",
+    "If nobody owns backups, upgrades and recovery tests, a hosted service may cost less overall."
   ],
   "questions": [
     {
+      "question": "Does WrenLore have databases now?",
+      "answer": "WrenLore v0.2.0 has Collections: page-backed records with typed properties, filters, sorting, Select or Status grouping, summaries, history, import and export, plus scoped agent access. It does not claim Notion's relations, formulas, rollups, forms, automations or extra layouts."
+    },
+    {
       "question": "Can occasional readers use WrenLore without another seat purchase?",
-      "answer": "Yes. The public WrenLore software has no per-user fee. You still control who may read each space and page."
+      "answer": "Yes. The public WrenLore software has no per-user fee. You still control who may read each space, page and Collection record."
     }
   ]
 },

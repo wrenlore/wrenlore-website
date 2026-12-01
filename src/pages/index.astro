@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProductScreenshot from '../components/ProductScreenshot.astro';
 const title = 'WrenLore | Self-Hosted Knowledge for Humans and AI Agents';
-const description = 'An open-source, self-hosted knowledge base with collaborative editing, grounded AI, SSO, audit trails and governed MCP access.';
+const description = 'An open-source, self-hosted knowledge base with collaborative pages, structured Collections, grounded AI, SSO, audit trails and governed MCP access.';
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'WrenLore', url: Astro.site, description },
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'WrenLore', applicationCategory: 'BusinessApplication', operatingSystem: 'Linux, Docker', url: Astro.site, codeRepository: 'https://github.com/wrenlore/wrenlore', license: 'https://www.gnu.org/licenses/agpl-3.0.html', description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
@@ -15,9 +15,9 @@ const schema = [
   <main>
     <section class="hero shell">
       <div class="hero-copy">
-        <a class="release-link" data-latest-release href="https://github.com/wrenlore/wrenlore/releases/latest"><span class="release-copy" data-latest-release-copy>WrenLore v0.1.12 is available</span><span class="release-cta">Read the release →</span></a>
+        <a class="release-link" data-latest-release href="https://github.com/wrenlore/wrenlore/releases/latest"><span class="release-copy" data-latest-release-copy>WrenLore v0.2.0 is available</span><span class="release-cta">Read the release →</span></a>
         <h1>Give all 200 colleagues a handbook they’ll actually use.</h1>
-        <p>Everyone signs in with their work account. You choose who can read or edit each page. Their AI assistants follow the same rules. When accounting joins, give them access. No per-seat licence.</p>
+        <p>Everyone signs in with their work account. Keep procedures in pages and operational records in Collections. People and their AI assistants follow the same permissions. No per-seat licence.</p>
         <div class="hero-actions"><a class="button button-primary button-large" href="https://demo.wrenlore.com/">Try the editor</a><a class="button button-secondary button-large" href="/install/">Deploy WrenLore</a></div>
         <div class="hero-proof"><span>AGPL-3.0</span><span>Docker deployment</span><span>No mandatory cloud</span></div>
       </div>
@@ -29,19 +29,21 @@ const schema = [
         eager
       />
     </section>
-    <section class="trust-strip"><div class="shell"><span>Built for knowledge that cannot live in a random SaaS account</span><b>SAML SSO</b><b>Page permissions</b><b>Audit history</b><b>MCP tokens</b><b>PostgreSQL</b></div></section>
+    <section class="trust-strip"><div class="shell"><span>Built for knowledge that cannot live in a random SaaS account</span><b>SAML SSO</b><b>Page permissions</b><b>Audit history</b><b>MCP tokens</b><b>Table Collections</b></div></section>
     <section class="section shell">
       <div class="section-heading"><h2>A wiki people will use. Controls operators can explain.</h2><p>Write and organise knowledge in a familiar workspace. Keep identity, storage, AI providers and agent access under the same operational model.</p></div>
       <div class="feature-grid">
         <article class="feature-large"><div class="feature-number">01</div><h3>Collaborative knowledge</h3><p>Real-time editing, team spaces, diagrams, comments and page history for runbooks, decisions, policies and project context.</p><div class="mini-doc"><b>Architecture decision 014</b><span>Move event delivery to an outbox pattern</span><div><i>LS</i><i>MK</i><small>Edited 12 minutes ago</small></div></div></article>
         <article><div class="feature-number">02</div><h3>Grounded answers</h3><p>Ask questions across the pages you can access. Answers stay linked to the source instead of becoming detached chatbot folklore.</p><a href="/self-hosted-ai-knowledge-base/">How AI works in WrenLore →</a></article>
         <article><div class="feature-number">03</div><h3>Governed MCP access</h3><p>Give approved agents scoped credentials and readable user-via-agent attribution. Revoke access without untangling a shared API key.</p><a href="/mcp-knowledge-base/">Read about MCP access →</a></article>
-        <article><div class="feature-number">04</div><h3>Private deployment</h3><p>Run the application, PostgreSQL and storage on your infrastructure. Connect the identity and AI services that fit your environment.</p><a href="/on-premise-knowledge-base/">Deployment options →</a></article>
+        <article><div class="feature-number">04</div><h3>Structured Collections</h3><p>Track deliveries, suppliers, research or approvals with typed properties, filters, groups and summaries. Every record can still open into a normal page.</p><a href="/docs/collections/">Use Collections →</a></article>
+        <article><div class="feature-number">05</div><h3>Private deployment</h3><p>Run the application, PostgreSQL and storage on your infrastructure. Connect the identity and AI services that fit your environment.</p><a href="/on-premise-knowledge-base/">Deployment options →</a></article>
       </div>
     </section>
     <section class="section shell product-gallery-section">
-      <div class="section-heading"><h2>What the workspace actually looks like.</h2><p>These are real pages rendered in WrenLore. No product mockups, and no separate diagram tool hidden behind the screenshots.</p></div>
+      <div class="section-heading"><h2>Pages when context matters. Collections when rows matter.</h2><p>These are real WrenLore surfaces. The Delivery register is a structured Collection; the other examples are maintained pages with diagrams and operational context.</p></div>
       <div class="product-gallery">
+        <ProductScreenshot src="/screenshots/wrenlore-collections-delivery-register.jpg" alt="WrenLore Delivery register Collection grouped by delivery status with number formatting and summaries" caption="Group a delivery register by status, sort estimates directly from the header and calculate summaries over the full filtered result." />
         <ProductScreenshot src="/screenshots/knowledge-constellation.jpg" alt="A WrenLore page containing a knowledge constellation diagram connected to product, engineering, research and operations" caption="Connect decisions, evidence, owners and operational context." />
         <ProductScreenshot src="/screenshots/agents-at-the-gate.jpg" alt="A WrenLore page showing the permission checks and revision-safe workflow for an AI agent" caption="Explain exactly how an agent gets access and how each write is attributed." />
         <ProductScreenshot src="/screenshots/incident-room.jpg" alt="A WrenLore incident page with timeline, live metrics, decisions, owners and working theory" caption="Keep an incident timeline, live picture and named decisions on one maintained page." />
