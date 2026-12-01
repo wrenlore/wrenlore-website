@@ -557,7 +557,7 @@ export const seoPages = [
     },
     points: [
       { title: 'Answers with citations', body: 'Ground responses in the pages a user can access and point back to the source material used.' }, { title: 'Provider choice', body: 'Route AI work through configured providers and models rather than locking the knowledge base to a single vendor.' },
-      { title: 'Human-owned knowledge', body: 'People write, review and maintain the source pages. AI helps retrieve and work with that material.' }, { title: 'Auditable agent work', body: 'Agent edits carry user-via-agent attribution so machine activity does not disappear into a shared service account.' },
+      { title: 'Human-owned knowledge', body: 'People maintain pages and structured Collections. AI Answers retrieves governed page knowledge; scoped agents can work with Collection records without creating a separate data silo.' }, { title: 'Auditable agent work', body: 'Agent edits carry user-via-agent attribution so machine activity does not disappear into a shared service account.' },
     ],
     deepDive: [
       {
@@ -568,6 +568,15 @@ export const seoPages = [
         ],
         bullets: ['Application, database and stored knowledge run in your environment', 'AI retrieval follows the requesting user’s access', 'Answers retain links to source pages', 'Local and remote model providers are operator choices'],
         link: { label: 'Inspect the deployment architecture', href: '/install/' }
+      },
+      {
+        eyebrow: 'Pages and Collections', title: 'Keep the explanation beside the operational record',
+        body: [
+          'Procedures, policies and decisions stay in pages. Delivery registers, supplier lists and approvals can live in Table Collections with typed properties, filters, grouping and summaries. Every Collection record is still a page when it needs notes, discussion or attachments.',
+          'AI Answers works over maintained page knowledge. Scoped MCP agents can inspect and query Collections, then update structured values with revision checks. People keep the browser Table as the inspection and correction surface.'
+        ],
+        bullets: ['Page-backed records share WrenLore permissions and history', 'Text, Number, Select, Status, Date and Person properties', 'Permission-aware queries, grouping and full-result summaries', 'Structured reads and revision-safe writes through MCP'],
+        link: { label: 'Explore Collections', href: '/docs/collections/' }
       },
       {
         eyebrow: 'A practical fit', title: 'When a wiki-backed AI system is useful',
