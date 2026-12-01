@@ -596,7 +596,7 @@ export const seoPages = [
       { label: 'Model choice', wrenlore: 'Configured by the operator', conventional: 'Depends on the selected platform' },
       { label: 'Best fit', wrenlore: 'Governed team knowledge', conventional: 'Broad multi-system retrieval' },
     ],
-    limitations: ['WrenLore is not a general-purpose connector platform for every file store and SaaS product.', 'AI quality depends on current, well-structured source pages and a suitable embedding/model configuration.', 'Remote model providers still receive the data sent to them; self-hosting the wiki alone does not change that.', 'Provider and model routing currently requires operator configuration and is not yet a fully polished admin workflow.'],
+    limitations: ['WrenLore is not a general-purpose connector platform for every file store and SaaS product.', 'AI quality depends on current, well-structured source pages and a suitable embedding/model configuration.', 'Remote model providers still receive the data sent to them; self-hosting the wiki alone does not change that.', 'Provider setup supports local endpoints and API keys or tokens. ChatGPT subscription sign-in through OAuth or a device flow is not currently supported.'],
     questions: [
       { question: 'Does self-hosted mean the language model must run locally?', answer: 'No. The application and knowledge store are self-hosted. Operators can choose local or remote model providers according to their security and performance requirements.' },
       { question: 'Does AI bypass page permissions?', answer: 'No. Retrieval and agent access are designed around the same scoped permissions used for human access.' },
