@@ -83,11 +83,11 @@ export const seoPages = [
   "points": [
     {
       "title": "Where XWiki fits",
-      "body": "XWiki’s App Within Minutes helps teams build collaborative applications around structured records. If your supplier register depends on custom fields and forms, a handbook page is no substitute."
+      "body": "XWiki’s App Within Minutes helps teams build collaborative applications around structured records. If your supplier register depends on custom forms, relations or application logic, XWiki remains the broader fit."
     },
     {
       "title": "Where WrenLore fits",
-      "body": "Write the inspection procedure once. Let purchasing ask its assistant for the next step, with a link back to the instructions. Keep the register in the application that owns the records."
+      "body": "Keep the inspection procedure in a page and the supplier register in a Table Collection. Use typed properties, filters, groups and summaries for the register; open any record as a normal page when it needs notes, evidence or discussion."
     }
   ],
   "deepDive": [
@@ -118,7 +118,7 @@ export const seoPages = [
       "eyebrow": "Before switching",
       "title": "When to keep XWiki",
       "body": [
-        "XWiki’s App Within Minutes helps teams build collaborative applications around structured records. If your supplier register depends on custom fields and forms, a handbook page is no substitute.",
+        "XWiki’s App Within Minutes remains the broader choice when the register depends on custom forms, relations, calculations or application logic. WrenLore Collections is deliberately narrower: one Table surface for page-backed records with typed properties, filters, grouping and summaries.",
         "Try the same everyday task in both products before moving existing pages. In particular, check your installed version, extensions and assistant client. A product homepage alone tells you little about the editing experience."
       ],
       "link": {
@@ -132,8 +132,8 @@ export const seoPages = [
   "comparison": [
     {
       "label": "Start your evaluation with",
-      "wrenlore": "A shared page that a colleague and their assistant can maintain",
-      "conventional": "Structured records, forms and custom wiki applications"
+      "wrenlore": "Governed pages and Table Collections that people and scoped agents can maintain",
+      "conventional": "Custom forms and structured wiki applications"
     }
   ],
   "limitations": [
