@@ -5,7 +5,7 @@ slug: "deployment-contract"
 section: "Install"
 order: 15
 sourcePath: "docs/DEPLOYMENT_CONTRACT.md"
-sourceCommit: "87853a00d164f1de36895d2603004101fcfcd504"
+sourceCommit: "a7cda02fc8385d6eb8ad06871d1fa8a1854f90ef"
 ---
 
 Status: initial Docker-only contract for the public single-command installer.
