@@ -1,8 +1,10 @@
 ---
 import InfoPage from '../components/InfoPage.astro';
 ---
-<InfoPage title="Giving AI agents wiki access without a shared admin token" description="How WrenLore gives AI agents scoped wiki access with user-owned tokens, live permission checks, revision safety and readable attribution." eyebrow="MCP design notes" updated="22 November 2026" schemaType="Article">
+<InfoPage title="A self-hosted wiki for AI agents" description="Connect your AI assistant to WrenLore through MCP. It can find a runbook, read the current instructions and propose or write an update without a shared admin account." eyebrow="MCP design notes" updated="5 December 2026" schemaType="Article">
   <p class="article-deck">A wiki integration gets dangerous quickly when every agent uses the same administrator credential. You lose the person behind an action, revocation becomes all-or-nothing, and a retry after a timeout can apply the same edit twice. WrenLore’s MCP V1 was built around those failure modes.</p>
+
+  <p><a href="/docs/mcp/">Connect an MCP client</a> or <a href="https://demo.wrenlore.com/">explore the live wiki</a>.</p>
 
   <h2>The connection belongs to a user</h2>
   <p>A workspace administrator enables MCP agent connections. A user then creates a named connection, chooses read-only or read/write access, optionally restricts it to selected spaces, sets an expiry and copies the bearer token from a once-only dialog.</p>
@@ -12,8 +14,8 @@ import InfoPage from '../components/InfoPage.astro';
   <p>The token is an additional boundary, not a parallel permission system. WrenLore checks the owner’s current workspace membership, account state, space membership and inherited page restrictions for each operation. It also applies the token’s read/write mode, space scope, expiry and revocation state.</p>
   <p>If a user loses access to a page, their agent loses it too. Disabling MCP for the workspace blocks existing tokens. A read-only token does not discover write tools and write calls are rejected again at the operation layer.</p>
 
-  <h2>Ten tools, deliberately bounded</h2>
-  <p>V1 exposes context, spaces, page trees, search, page reads, creation, block-level edits, comments and page history. Reads return bounded Markdown and continuation offsets instead of dumping an entire workspace into one response.</p>
+  <h2>What an agent can do</h2>
+  <p>Agents can search pages, read runbooks, edit individual blocks, add comments and query structured Collections. Reads return bounded Markdown and continuation offsets instead of dumping an entire workspace into one response.</p>
   <p>The first version excludes deletion, moves, sharing, permission changes, history restoration and arbitrary attachment uploads. Those operations are possible to design. They were left out because their recovery and approval semantics deserve separate work.</p>
 
   <h2>Writes use revisions and idempotency keys</h2>
