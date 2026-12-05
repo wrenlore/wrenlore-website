@@ -5,7 +5,7 @@ slug: "deployment"
 section: "Install"
 order: 10
 sourcePath: "README-deploy.md"
-sourceCommit: "06d6b7cc1b4ff760b4323de6b1cce7273988060f"
+sourceCommit: "a7cda02fc8385d6eb8ad06871d1fa8a1854f90ef"
 ---
 
 This runbook is for deploying WrenLore with the supported Docker-only deployment model (not upstream Docmost images or update flows).
