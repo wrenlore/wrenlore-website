@@ -5,7 +5,7 @@ slug: "installation/agent"
 section: "Install"
 order: 20
 sourcePath: "docs/AGENT_INSTALL.md"
-sourceCommit: "a7cda02fc8385d6eb8ad06871d1fa8a1854f90ef"
+sourceCommit: "72aab2ada2b6e1d78272d003ef97f9640cd0f0f7"
 ---
 
 This guide is for people who want a coding or operations agent to install WrenLore on a machine they control.
