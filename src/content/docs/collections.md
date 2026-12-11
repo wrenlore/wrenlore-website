@@ -5,7 +5,7 @@ slug: "collections"
 section: "Use"
 order: 65
 sourcePath: "docs/user-guide/collections.md"
-sourceCommit: "a7cda02fc8385d6eb8ad06871d1fa8a1854f90ef"
+sourceCommit: "72aab2ada2b6e1d78272d003ef97f9640cd0f0f7"
 ---
 
 Collections add structured records to a WrenLore space without turning the product into a spreadsheet or project-management suite. Every record is still a WrenLore page. The Table gives people a compact place to inspect and correct structured values; agents can query and update the same records through scoped MCP access.
