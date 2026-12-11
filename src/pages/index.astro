@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProductScreenshot from '../components/ProductScreenshot.astro';
 const title = 'WrenLore | Open-source team wiki for people and AI agents';
-const description = 'Self-host a team wiki for runbooks, decisions and project notes. People edit in the browser; AI agents use MCP with scoped access and a visible edit history.';
+const description = 'WrenLore is a self-hosted wiki your team and AI agents maintain together. Connect assistants through native MCP, control which spaces they can access and see every edit.';
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'WrenLore', url: Astro.site, description },
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'WrenLore', applicationCategory: 'BusinessApplication', operatingSystem: 'Linux, Docker', url: Astro.site, codeRepository: 'https://github.com/wrenlore/wrenlore', license: 'https://www.gnu.org/licenses/agpl-3.0.html', description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
@@ -16,8 +16,8 @@ const schema = [
     <section class="hero shell">
       <div class="hero-copy">
         <a class="release-link" data-latest-release href="https://github.com/wrenlore/wrenlore/releases/latest"><span class="release-copy" data-latest-release-copy>WrenLore v0.2.0 is available</span><span class="release-cta">Read the release →</span></a>
-        <h1>A self-hosted team wiki for people and AI agents.</h1>
-        <p>Keep runbooks, decisions and project notes in one place. Edit a page in your browser or let your AI assistant update it through MCP. You choose which spaces it can access, and every agent edit names the user and the agent.</p>
+        <h1>The wiki for the age of AI agents.</h1>
+        <p>Your team and its AI agents read and update the same pages. When a fix changes, ask your assistant to correct the instructions. The next person finds the new fix and can see who changed it. Self-host WrenLore and connect your choice of assistant through native MCP.</p>
         <div class="hero-actions"><a class="button button-primary button-large" href="https://demo.wrenlore.com/">Try the live wiki</a><a class="button button-secondary button-large" href="/install/">Install with Docker</a></div>
         <div class="hero-proof"><span>AGPL-3.0</span><span>Docker deployment</span><span>No mandatory cloud</span></div>
       </div>
