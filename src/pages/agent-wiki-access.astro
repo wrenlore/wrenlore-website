@@ -1,10 +1,21 @@
 ---
 import InfoPage from '../components/InfoPage.astro';
 ---
-<InfoPage title="A self-hosted wiki for AI agents" description="Connect your AI assistant to WrenLore through MCP. It can find a runbook, read the current instructions and propose or write an update without a shared admin account." eyebrow="MCP design notes" updated="5 December 2026" schemaType="Article">
+<InfoPage title="A self-hosted wiki for AI agents" description="Connect your AI assistant to WrenLore through MCP. It can find a runbook, read the current instructions and propose or write an update without a shared admin account." eyebrow="MCP design notes" updated="12 December 2026" schemaType="Article">
   <p class="article-deck">A wiki integration gets dangerous quickly when every agent uses the same administrator credential. You lose the person behind an action, revocation becomes all-or-nothing, and a retry after a timeout can apply the same edit twice. WrenLore’s MCP V1 was built around those failure modes.</p>
 
   <p><a href="/docs/mcp/">Connect an MCP client</a> or <a href="https://demo.wrenlore.com/">explore the live wiki</a>.</p>
+
+  <h2 id="try-it">Try a runbook edit while someone else is writing</h2>
+  <p>Use a disposable page on <a href="/install/">your own installation</a>. The public demo only permits MCP reads. Follow the <a href="/docs/mcp/">OpenCode or OpenClaw setup guide</a> and give the connection read/write access to one test space.</p>
+  <ul>
+    <li><strong>In the browser</strong>, create a page called “Handover test” with one line, “Call the duty engineer.”</li>
+    <li><strong>In your MCP client</strong>, ask the agent to call <code>read_page</code> and keep the returned revision and block reference. Ask it to wait before editing.</li>
+    <li><strong>In the browser</strong>, change the line to “Call the duty engineer and notify support.” Wait for the edit to save.</li>
+    <li><strong>In the client</strong>, ask the agent to call <code>edit_page</code> once with the original revision, replacing “Call” with “Page”. Ask it to show the result and stop without retrying.</li>
+  </ul>
+  <p>Expect <code>REVISION_CONFLICT</code>. Check that the instruction to notify support is still there. If the agent read the page again automatically, inspect the tool calls to see which revision it actually sent.</p>
+  <p>Now ask it to reread the page, keep the support instruction and make the change with a new request key. The final line should read “Page the duty engineer and notify support.” Open page history to see the user and agent responsible for the edit.</p>
 
   <h2>The connection belongs to a user</h2>
   <p>A workspace administrator enables MCP agent connections. A user then creates a named connection, chooses read-only or read/write access, optionally restricts it to selected spaces, sets an expiry and copies the bearer token from a once-only dialog.</p>
