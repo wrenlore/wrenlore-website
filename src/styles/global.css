@@ -287,7 +287,7 @@
 .button-secondary { background: transparent; border-color: rgba(255,255,255,0.2); color: inherit; }
 .button-secondary:hover, .button-quiet:hover { background: rgba(255,255,255,0.06); }
 .button-quiet { color: var(--wl-muted); }
-.github-star { gap: 6px; min-width: 58px; font-variant-numeric: tabular-nums; }
+.github-star { gap: 6px; }
 .github-star [aria-hidden="true"] { color: var(--wl-accent-strong); font-size: 0.92rem; line-height: 1; }
 .button-large { min-height: 46px; padding: 11px 18px; font-size: 0.95rem; }
 
@@ -448,6 +448,11 @@ main > .hero { background: var(--wl-bg); box-shadow: 0 0 0 100vmax var(--wl-bg);
 .legal-page section p { color: #686672; }
 .legal-page .button-secondary { border-color: #d2d0d8; }
 
+@media (min-width: 1051px) and (max-width: 1140px) {
+  .nav-shell { gap: 16px; }
+  .site-header nav { gap: 16px; }
+}
+
 @media (max-width: 1050px) {
   .site-header nav { display: none; }
   .nav-shell { grid-template-columns: 1fr auto; }
@@ -456,12 +461,24 @@ main > .hero { background: var(--wl-bg); box-shadow: 0 0 0 100vmax var(--wl-bg);
   .section-heading, .split-section { gap: 48px; }
 }
 
+@media (max-width: 520px) {
+  .nav-actions .button-primary .nav-detail { display: none; }
+}
+
+@media (max-width: 359px) {
+  .nav-shell .brand svg { display: none; }
+}
+
+@media (max-width: 430px) {
+  .github-star .nav-detail { display: none; }
+}
+
 @media (max-width: 760px) {
   .shell, .shell.narrow, .hero { width: min(100% - 32px, 1180px); }
   .site-header { position: relative; }
-  .nav-shell { min-height: 60px; }
-  .nav-actions .button-quiet { display: none; }
-  .nav-actions .button-primary { padding: 7px 10px; min-height: 34px; }
+  .nav-shell { min-height: 60px; gap: 8px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .button { padding: 7px 9px; min-height: 38px; }
   .hero { padding-block: 64px; gap: 42px; }
   .hero h1 { font-size: 2.9rem; }
   .window-body { grid-template-columns: 88px 1fr; min-height: 350px; }

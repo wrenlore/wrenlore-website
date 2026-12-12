@@ -105,6 +105,11 @@ if (!await exists(sitemapIndexPath)) {
     const h1Count = $("h1").length;
     const robots = $("meta[name=robots]").attr("content")?.toLowerCase() ?? "";
 
+    const github = $("header a.github-star");
+    if (github.length !== 1 || github.attr("href") !== "https://github.com/wrenlore/wrenlore" || !github.text().includes("Star on GitHub")) {
+      errors.push(`${pathname}: expected one link to star the main WrenLore repository`);
+    }
+
     if (!title) errors.push(`${pathname}: missing title`);
     if (!description) errors.push(`${pathname}: missing meta description`);
     if (canonicals.length !== 1) errors.push(`${pathname}: expected one canonical, found ${canonicals.length}`);

@@ -6,6 +6,10 @@ import InfoPage from '../components/InfoPage.astro';
 
   <p><a href="/docs/mcp/">Connect an MCP client</a> or <a href="https://demo.wrenlore.com/">explore the live wiki</a>.</p>
 
+  <h2 id="concurrent-edits">Can an agent overwrite a teammate’s edit?</h2>
+  <p>Suppose you add “notify support” to a runbook while an agent is revising the same step. WrenLore rejects the agent’s outdated edit with <code>REVISION_CONFLICT</code>. The agent can read your correction and try again.</p>
+  <p>See the <a href="https://github.com/wrenlore/wrenlore/blob/370f91853b7256f2258993579c708276c8a34783/scripts/mcp-regression.cjs#L261-L329">test on GitHub</a> and its <a href="https://github.com/wrenlore/wrenlore/actions/runs/47279639172">passing run</a>. A second client edits a live page while the agent holds an older revision. The test checks that the first write fails and the human edit survives the retry.</p>
+
   <h2 id="try-it">Try a runbook edit while someone else is writing</h2>
   <p>Use a disposable page on <a href="/install/">your own installation</a>. The public demo only permits MCP reads. Follow the <a href="/docs/mcp/">OpenCode or OpenClaw setup guide</a> and give the connection read/write access to one test space.</p>
   <ul>
