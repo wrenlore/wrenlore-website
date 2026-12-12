@@ -1,0 +1,62 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+
+const example = `git clone https://github.com/wrenlore/wrenlore-confluence-importer.git
+cd wrenlore-confluence-importer
+export PYTHONPATH=src
+mkdir -p out
+python3 - <<'PY'
+from pathlib import Path
+from tests.test_importer import build_fixture_zip
+
+build_fixture_zip(Path("out/mini.zip"))
+PY
+python3 -m confluence_wrenlore_importer \\
+  --export out/mini.zip \\
+  --target-workspace Test --target-space Imported \\
+  --bundle-out out/mini --import-run example`;
+
+const convert = `python3 -m confluence_wrenlore_importer \\
+  --export ./local-input/space.zip \\
+  --target-workspace Test --target-space Imported \\
+  --bundle-out out/review --import-run review`;
+---
+<InfoPage title="Convert Confluence XML to Markdown offline" description="Turn a Confluence Server or Data Center 8.5.1 XML export into Markdown, attachments and a JSON manifest. Try a three-page sample before you use your own data." eyebrow="Confluence migration" updated="12 December 2026" schemaType="Article">
+  <div class="docs-prose">
+    <p>The <a href="https://github.com/wrenlore/wrenlore-confluence-importer">open-source WrenLore importer</a> can run on your laptop. Once you have the code, conversion needs only Python 3.10 or later. You can inspect the resulting files without installing WrenLore or uploading your wiki.</p>
+
+    <h2>Check the export first</h2>
+    <p>Use an XML site or space ZIP from Server or Data Center 8.5.1. Keep the archive intact. The importer reads <code>entities.xml</code>, <code>exportDescriptor.properties</code> and the attachment entries. It rejects HTML exports and other versions. This procedure does not cover Confluence Cloud.</p>
+
+    <h2>Convert the sample space</h2>
+    <p>Run these commands in a fresh directory using a POSIX shell. They build the synthetic export used by the importer’s tests and write the result to <code>out/mini</code>. The workspace and space names are labels for a possible later import.</p>
+    <pre><code>{example}</code></pre>
+    <p>Expect one space, three pages, one attachment, four warnings, one unresolved link and five skipped items. Here’s what those counts mean in the <a href="https://github.com/wrenlore/wrenlore-confluence-importer/tree/82bf1393a868c872588e2251542c2de827c4d64f/tests/fixtures/confluence-851-mini">sample export</a>.</p>
+
+    <h2>Follow a link and check the Python example</h2>
+    <p>Open <code>pages/doc/home-100.md</code> inside the bundle. The custom link text should survive, and the destination should point to a local Markdown file.</p>
+    <pre><code>[Open child](child-page-101.md)</code></pre>
+    <p>Follow that link. The child page includes a diagram reference and this fenced code block.</p>
+    <pre><code>{'```python\nprint("safe")\n```'}</code></pre>
+    <p>Check code as well as page counts. An earlier importer could leave empty code blocks when Confluence wrapped the source in CDATA. If that happened to you, <a href="https://github.com/wrenlore/wrenlore-confluence-importer/pull/2">use the corrected parser</a> and rebuild from the original ZIP in a new directory.</p>
+
+    <h2>Read the four warnings</h2>
+    <p>Open <code>warnings.json</code> next to <code>manifest.json</code>. The sample deliberately includes content that needs attention.</p>
+    <ul>
+      <li><strong>Missing file.</strong> The archive lists an attachment without its binary. Check the original export for the file.</li>
+      <li><strong>Unresolved reference.</strong> The reference page links to <code>missing.pdf</code>. Use <code>link-map.json</code> to find the source page before repairing the link.</li>
+      <li><strong>Unsupported macro.</strong> The third-party widget becomes a placeholder with readable fallback text. Decide whether the team still needs the live widget.</li>
+      <li><strong>Removed script.</strong> The converter omits a script from the page. Verify that readers can still follow the instructions.</li>
+    </ul>
+
+    <h2>Try one real space</h2>
+    <p>Keep the original ZIP and output in a private location. In the same shell, place a copy at <code>local-input/space.zip</code> and choose an unused output directory. The command below creates a local bundle and makes no changes to a server.</p>
+    <pre><code>{convert}</code></pre>
+    <p>Compare the page tree, attachments and critical procedures with the source space. Review skipped items because historical revisions and drafts are excluded. Verify access separately in a restricted test workspace before inviting readers.</p>
+    <div class="article-links">
+      <a href="https://github.com/wrenlore/wrenlore-confluence-importer#optional-direct-wrenlore-import">Import a reviewed bundle into WrenLore</a>
+      <a href="/confluence-alternative/">Compare WrenLore with Confluence Cloud</a>
+      <a href="/agent-wiki-access/#try-it">Test an AI agent editing a runbook</a>
+    </div>
+  </div>
+</InfoPage>

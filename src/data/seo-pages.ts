@@ -224,59 +224,64 @@ export const seoPages = [
 
 {
   "slug": "docmost-alternative",
-  "title": "A Docmost alternative for a handbook everyone can use",
-  "metaTitle": "WrenLore vs Docmost: a handbook for 100–200 people",
-  "description": "Compare WrenLore and Docmost for a growing company handbook: company sign-in, private pages, AI assistants and licence costs at 100, 130 and 200 seats.",
-  "intro": "Five teams of twenty start a handbook. A colleague can look up who approves a purchase or how to handle a return without waiting for the person who wrote the policy. What happens when the rest of the company wants in?",
-  "problem": "One handbook, from 100 colleagues to 200",
+  "title": "A Docmost alternative with SAML and MCP included",
+  "metaTitle": "Open-source Docmost alternative with SAML and MCP | WrenLore",
+  "description": "Compare Docmost Community and Business with WrenLore for SAML SSO, private pages, AI agent editing, MCP authentication and self-hosting costs.",
+  "intro": "Already happy with Docmost Community? Keep it for shared pages and search. If you also need company sign-in, private pages or AI agents that can edit a runbook, WrenLore includes all three in its self-hosted, open-source wiki.",
+  "problem": "Which edition fits your team?",
   "points": [
     {
-      "title": "100 people: five teams",
-      "body": "A German manufacturer gives its first five teams one place to keep procedures current. At 100 licensed seats, Docmost Business lists at $7,200 a year."
+      "title": "Docmost Community",
+      "body": "Start here if you need collaborative editing, spaces and search. You can self-host Community without paying a licence fee."
     },
     {
-      "title": "130 people: managers join",
-      "body": "Thirty managers want the same up-to-date answers. At 130 licensed seats, the annualised Business licence cost is $9,360."
+      "title": "Docmost Business",
+      "body": "Choose Business if you want Docmost’s support, SAML sign-in, granular permissions and an MCP server that accepts OAuth connections."
     },
     {
-      "title": "200 people: the wider business",
-      "body": "Engineering adds drawings and instructions, accounting explains expenses, controlling documents approvals and ESG records how figures are collected. At 200 seats, Business lists at $14,400 a year."
+      "title": "WrenLore",
+      "body": "Choose WrenLore if you can run the service and your MCP client supports bearer tokens. You can limit each assistant to selected spaces and see its name beside the editor’s in page history."
     },
     {
-      "title": "What changes with WrenLore?",
-      "body": "There is no WrenLore per-user software fee at any of those sizes. The people who only open the handbook once a month can still have access. Someone still has to run the service and keep the pages current."
+      "title": "What the projects share",
+      "body": "WrenLore started from Docmost Community. It has its own releases and upgrade process. Docmost does not sponsor or endorse it. Test a separate installation before you plan a move."
     }
   ],
   "deepDive": [
     {
-      "eyebrow": "The licence calculation",
-      "title": "When does the seat price matter?",
+      "eyebrow": "AI agents",
+      "title": "Can an assistant edit pages in both wikis?",
       "body": [
-        "Docmost Community is free and includes collaborative pages, spaces and search. If that meets your needs, there is no Business licence bill to avoid.",
-        "For company sign-in, page-level restrictions or built-in AI assistant access, Docmost lists Business at US$6 per seat per month billed annually, with a ten-seat minimum (checked 26 November 2026). The examples assume every named user needs a licensed seat for a full year at list price. They are not quotes or total operating costs."
-      ],
-      "bullets": [
-        "Both products can run on your own servers in Europe.",
-        "Budget separately for hosting, backups, updates and any AI provider."
+        "Yes. Docmost Business and Enterprise support reading and writing through MCP. Docmost offers OAuth and, where enabled, API keys. If your client requires OAuth, choose Docmost over WrenLore’s current MCP server.",
+        "WrenLore uses a named token for each connection. You can give a support assistant read-only access to the handbook and let a second agent update the engineering runbook. Neither can exceed your own permissions."
       ],
       "link": {
-        "label": "Check Docmost’s current editions and pricing",
-        "href": "https://docmost.com/pricing"
+        "label": "Check Docmost’s MCP tools and authentication",
+        "href": "https://docmost.com/docs/user-guide/mcp"
       }
     },
     {
-      "eyebrow": "An everyday example",
-      "title": "Who can approve this refund?",
+      "eyebrow": "An edit you can test",
+      "title": "What if an engineer fixes the runbook first?",
       "body": [
-        "A new colleague can ask their assistant and follow the answer back to the policy. In WrenLore the assistant can only read pages that person can see. Give it read-only access and it cannot change the rules.",
-        "When an authorised editor uses an assistant to change the policy, the history names both the editor and the assistant. If someone else edited the page in the meantime, the assistant must reread it. Docmost also offers permission-aware, read-only assistant access; the difference is that its built-in connection requires Business or Enterprise."
-      ],
-      "bullets": [
-        "Try the public demo with sample pages and read-only assistant access."
+        "Ask an agent to read the recovery steps and wait. Change the instructions in your browser, then have the agent submit its original edit. WrenLore rejects the old revision. The agent has to reread the page before it can apply an updated change.",
+        "Use your own test space for writes. The public demo gives assistants read-only access."
       ],
       "link": {
-        "label": "Try WrenLore’s demo",
-        "href": "/demo/"
+        "label": "Try the revision conflict test",
+        "href": "/agent-wiki-access/#try-it"
+      }
+    },
+    {
+      "eyebrow": "Licence costs",
+      "title": "What would 100 or 200 seats cost?",
+      "body": [
+        "Docmost lists Business at US$6 per seat per month billed annually, with a ten-seat minimum (checked 12 December 2026). At that rate, 100 seats cost $7,200 a year, 130 cost $9,360 and 200 cost $14,400.",
+        "Both Docmost Community and WrenLore have no per-user software fee. For any self-hosted option, budget for servers, backups, upgrades and any model provider you connect. Compare those costs with the edition you actually need."
+      ],
+      "link": {
+        "label": "Check Docmost’s current plans",
+        "href": "https://docmost.com/pricing"
       }
     },
     {
@@ -287,7 +292,10 @@ export const seoPages = [
         "If your IT team needs its staff directory to create and deactivate wiki accounts automatically, Docmost Enterprise offers SCIM. That is a different requirement from letting people sign in with their work account."
       ],
       "bullets": [],
-      "link": { "label": "How Docmost directory provisioning works", "href": "https://docmost.com/docs/user-guide/authentication/scim" }
+      "link": {
+        "label": "How Docmost directory provisioning works",
+        "href": "https://docmost.com/docs/user-guide/authentication/scim"
+      }
     },
     {
       "eyebrow": "Getting help",
@@ -297,7 +305,10 @@ export const seoPages = [
         "Docmost Business includes email support today, and Enterprise includes priority support. If your team already uses Docmost Community and just needs a shared wiki, staying with it is also a reasonable choice."
       ],
       "bullets": [],
-      "link": { "label": "Report a WrenLore product issue", "href": "https://github.com/wrenlore/wrenlore/issues" }
+      "link": {
+        "label": "Report a WrenLore product issue",
+        "href": "https://github.com/wrenlore/wrenlore/issues"
+      }
     }
   ],
   "comparisonTitle": "What comes with each edition?",
@@ -315,8 +326,8 @@ export const seoPages = [
     },
     {
       "label": "Native assistant connection (MCP)",
-      "wrenlore": "Included, with named read-only or editing connections",
-      "conventional": "Business or Enterprise"
+      "wrenlore": "Named bearer tokens with read-only or read/write access",
+      "conventional": "Business or Enterprise with OAuth or API keys"
     },
     {
       "label": "Ongoing costs",
@@ -325,9 +336,14 @@ export const seoPages = [
     }
   ],
   "limitations": [
+    "WrenLore’s MCP server requires a client that can send a bearer token over Streamable HTTP.",
     "Self-hosting alone does not keep data in Europe if you send content to a remote AI provider."
   ],
   "questions": [
+    {
+      "question": "Can I point WrenLore at my Docmost database?",
+      "answer": "Treat this as a separate deployment. Test representative pages, attachments, links and permissions in an isolated workspace before retiring your current wiki."
+    },
     {
       "question": "Do we need AI to use the handbook?",
       "answer": "No. Your team can write, search and read pages without connecting a model."
@@ -337,61 +353,64 @@ export const seoPages = [
 ,
 {
   "slug": "confluence-alternative",
-  "title": "A self-hosted Confluence alternative for your company handbook",
-  "metaTitle": "WrenLore vs Confluence: a handbook for 100–200 people",
-  "description": "Compare Confluence and WrenLore as a company handbook grows from 100 to 200 colleagues: licence costs, access, assistant use and who runs the service.",
-  "intro": "When a shipment arrives damaged, the warehouse needs the current instructions, not a hunt through old tickets. Confluence Cloud makes sense if those instructions belong beside your Jira work. WrenLore gives them a home on a server your company controls.",
-  "problem": "Five teams start writing. Who else needs to read?",
+  "title": "A self-hosted Confluence alternative for people and AI agents",
+  "metaTitle": "Self-hosted Confluence alternative with MCP | WrenLore",
+  "description": "Compare WrenLore with Confluence Cloud. Try a Confluence 8.5.1 XML export offline, check macros and attachments, and evaluate wiki edits through MCP.",
+  "intro": "WrenLore is an open-source team wiki you run on your own servers. People edit in the browser. AI agents can update the same pages through MCP. If you’re leaving Confluence, test one space before moving the rest.",
+  "problem": "What does your team need to keep?",
   "points": [
     {
-      "title": "100 colleagues",
-      "body": "Five teams of twenty start with procedures they use every week: incoming deliveries, returns and purchase approvals."
+      "title": "Jira and Marketplace apps",
+      "body": "Stay with Confluence if your team relies on Jira workflows or live macros you cannot replace. Test the most complex page first."
     },
     {
-      "title": "130 colleagues",
-      "body": "Thirty managers join. They want to check the same instructions as their teams, even if they rarely edit a page."
+      "title": "Your page tree and files",
+      "body": "For Confluence Server or Data Center 8.5.1, the standalone importer turns an XML export into Markdown, attachments and a JSON manifest. You can inspect the files offline."
     },
     {
-      "title": "200 colleagues",
-      "body": "Engineering adds inspection notes, accounting explains expenses, controlling documents approvals and ESG records how figures are collected."
+      "title": "Control over edits",
+      "body": "In WrenLore, give each assistant a named connection. Set it to read-only for lookups or allow edits in selected spaces. Page history identifies both the user and the agent."
     },
     {
-      "title": "What happens to the bill?",
-      "body": "WrenLore has no per-user software licence fee at any of these sizes. Hosting, backups, updates and any optional AI service are still your responsibility."
+      "title": "A home for the wiki",
+      "body": "Atlassian operates Confluence Cloud. With WrenLore you choose the host and handle updates, backups and recovery. WrenLore has no per-user software fee."
     }
   ],
   "deepDive": [
     {
-      "eyebrow": "Licence costs",
-      "title": "Price the Confluence Cloud team you actually have",
+      "eyebrow": "Migration rehearsal",
+      "title": "What survives a Confluence XML export?",
       "body": [
-        "Confluence Cloud Free covers up to ten users, so it does not cover this rollout. Atlassian’s US pricing page displayed Standard at $5.78 and Premium at $11.16 per user per month on 26 November 2026. Those displayed rates are not quotes for all three team sizes.",
-        "Use the calculator for 100, 130 and 200 licensed users separately. Monthly volume pricing and annual user tiers can produce different totals. Check any identity subscription your organisation needs, and compare the result with the real cost of running WrenLore. If you already pay for those users, compare the extra cost, not the whole bill."
+        "We converted a synthetic space with three pages and a diagram. The child link retained its label and the Python example stayed in a code block. A missing PDF left an unresolved reference, and a third-party widget became a placeholder.",
+        "The importer targets Server and Data Center 8.5.1 exports. It rejects other versions. If you use Confluence Cloud, check your export options separately."
       ],
-      "bullets": [],
       "link": {
-        "label": "Check Confluence pricing",
+        "label": "Convert Confluence XML to Markdown step by step",
+        "href": "/confluence-xml-to-markdown/"
+      }
+    },
+    {
+      "eyebrow": "Agent access",
+      "title": "Can an assistant update the on-call runbook?",
+      "body": [
+        "Give an assistant edit access to a test space. Ask it to read the runbook and wait while you correct one step in the browser. When it tries to write against the old revision, WrenLore rejects the edit. The agent must read your correction before trying again."
+      ],
+      "link": {
+        "label": "See how to test concurrent edits",
+        "href": "/agent-wiki-access/#try-it"
+      }
+    },
+    {
+      "eyebrow": "Licence costs",
+      "title": "Compare the costs for your team",
+      "body": [
+        "Use Atlassian’s calculator with your reader and editor counts. Check the billing cycle, any identity subscription and the Marketplace apps you rely on.",
+        "For WrenLore, add up the server, storage, backup tests, upgrades and time spent supporting users. Include migration work and any AI provider charges."
+      ],
+      "link": {
+        "label": "Estimate Confluence Cloud pricing",
         "href": "https://www.atlassian.com/software/confluence/pricing"
       }
-    },
-    {
-      "eyebrow": "Access and AI",
-      "title": "What should the warehouse do with a damaged pallet?",
-      "body": [
-        "In WrenLore, a colleague signs in with their company account and lands in the default space. An administrator can add them to a department group. Keep sensitive pages restricted, even when the rest of the handbook is shared.",
-        "A colleague can ask a connected assistant to find the procedure using only pages they can read. Give it read-only access for lookups. If an authorised editor uses it to update a page, the history identifies the person and the assistant."
-      ],
-      "bullets": [],
-      "link": {
-        "label": "Explore the sample handbook",
-        "href": "/demo/"
-      }
-    },
-    {
-      "eyebrow": "Moving your handbook",
-      "title": "Start with a free Confluence migration template",
-      "body": ["We published the importer so your team can use it, read the code and adapt it to your own Confluence version. The worked example takes a Confluence 8.5.1 XML export and turns it into pages and attachments you can review before importing. For a different version, start with an export from one space and check the result before moving the rest.", "Prefer someone to handle the move for you? WrenLore Services plans to offer paid migrations. The public template is free to use and adapt either way."],
-      "link": {"label": "Get the free migration template on GitHub", "href": "https://github.com/wrenlore/wrenlore-confluence-importer"}
     },
     {
       "eyebrow": "Service and support",
@@ -411,8 +430,8 @@ export const seoPages = [
   "comparisonLabel": "Confluence Cloud",
   "comparison": [
     {
-      "label": "Best reason to stay",
-      "wrenlore": "A shared handbook you operate without seat fees",
+      "label": "Best fit",
+      "wrenlore": "A team operating its own wiki with scoped agent access",
       "conventional": "Documentation tied to Jira and Atlassian workflows"
     },
     {
@@ -426,6 +445,10 @@ export const seoPages = [
     "If nobody owns backups and updates, a hosted service may cost less overall."
   ],
   "questions": [
+    {
+      "question": "Can I use the importer without installing WrenLore?",
+      "answer": "Yes. You can generate the Markdown and JSON bundle locally. A separate import step is required to send it to a WrenLore workspace."
+    },
     {
       "question": "Can occasional readers use WrenLore without another seat purchase?",
       "answer": "Yes. The public WrenLore software has no per-user fee. You still control who may read each space and page."
@@ -604,9 +627,9 @@ export const seoPages = [
     ],
   },
   {
-    slug: 'mcp-knowledge-base', title: 'A knowledge base your MCP clients can work with', metaTitle: 'MCP Knowledge Base for AI Agents | WrenLore',
+    slug: 'mcp-knowledge-base', title: 'A self-hosted wiki with a built-in MCP server', metaTitle: 'Self-hosted wiki with an MCP server for AI agents | WrenLore',
     description: 'Connect MCP-compatible agents to a self-hosted knowledge base using scoped tokens, existing permissions and user-via-agent attribution.',
-    intro: 'WrenLore exposes governed knowledge workflows through the Model Context Protocol, so approved agents can retrieve and maintain the same pages people use.', problem: 'Agent access needs a boundary, not a shared admin token',
+    intro: 'Connect OpenCode or OpenClaw to the pages your team edits in the browser. Give an assistant read-only access to a handbook or let it update a runbook. Page history shows who authorised each change.', problem: 'What can each assistant do?',
     screenshot: {
       src: '/screenshots/agents-at-the-gate.jpg',
       alt: 'A WrenLore sequence diagram showing user-owned MCP tokens, permission checks and revision-safe agent edits',
@@ -624,15 +647,16 @@ export const seoPages = [
           'The token never grants more access than its owner currently has. Workspace membership, account status, page restrictions, token scope, expiry and revocation are checked on every call. Use a separate token for each client so one connection can be revoked without breaking the others.'
         ],
         bullets: ['Read-only or read/write scope', 'Optional space restrictions and expiry', 'Hashed token storage and independent revocation', 'Current user and page permissions checked on every call'],
-        link: { label: 'Read the MCP V1 connection guide', href: 'https://github.com/wrenlore/wrenlore/blob/master/docs/MCP.md' }
+        link: { label: 'Set up OpenCode or OpenClaw with WrenLore MCP', href: '/docs/mcp/' }
       },
       {
-        eyebrow: 'What agents can do', title: 'Ten bounded tools, with revision-safe writes',
+        eyebrow: 'What agents can do', title: 'Can an agent overwrite a teammate’s changes?',
         body: [
-          'The MCP server exposes context, space and page listing, search, page reads, page creation and edits, comments, and page history. Read-only tokens do not discover write tools. Write operations require the page’s expected revision and a stable request key, so a retry cannot silently apply the same edit twice.',
+          'If a person changes a page after an agent reads it, WrenLore rejects the stale edit. The agent must read the updated page before submitting a fresh change. Retrying an identical request with the same key returns the original receipt without applying the change twice.',
           'Edits and comments are attributed to the owning user and the named agent connection. V1 deliberately excludes page deletion, moves, sharing, permission changes, history restoration and arbitrary attachment uploads. Those omissions keep the first agent surface narrow enough to reason about.'
         ],
-        bullets: ['Permission-filtered search and bounded Markdown reads', 'Create and edit pages with revision-conflict protection', 'Read and add comments; inspect page history', 'No delete, share, permission or arbitrary upload tools in V1']
+        bullets: ['Permission-filtered search and bounded Markdown reads', 'Create and edit pages with revision-conflict protection', 'Read and add comments; inspect page history', 'No delete, share, permission or arbitrary upload tools in V1'],
+        link: { label: 'Test a human and an agent editing one page', href: '/agent-wiki-access/#try-it' }
       }
     ],
     comparisonTitle: 'Governed MCP access versus a shared API key',
