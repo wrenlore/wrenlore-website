@@ -5,7 +5,7 @@ slug: "operations"
 section: "Operate"
 order: 60
 sourcePath: "docs/OPERATIONS.md"
-sourceCommit: "9526b84ff012ee6d13da374258c67ee701604d3c"
+sourceCommit: "93351d666b8d9dd311a783667d272aa3aa17dcc5"
 ---
 
 This guide applies to installations created by the public Docker installer. Run commands as the same user that owns the installation and can already use Docker. The examples use `~/.wrenlore`; pass `--dir PATH` when yours lives elsewhere.

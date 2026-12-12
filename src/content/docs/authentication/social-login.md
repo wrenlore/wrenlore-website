@@ -5,7 +5,7 @@ slug: "authentication/social-login"
 section: "Identity"
 order: 50
 sourcePath: "docs/SOCIAL_LOGIN_SETUP.md"
-sourceCommit: "9526b84ff012ee6d13da374258c67ee701604d3c"
+sourceCommit: "93351d666b8d9dd311a783667d272aa3aa17dcc5"
 ---
 
 WrenLore can offer "Continue with GitHub" and "Continue with Google" buttons
