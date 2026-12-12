@@ -184,6 +184,22 @@ if (!await exists(sitemapIndexPath)) {
     }
   }
 
+  const directory = await readUtf8(path.join(distDir, "llms.txt"));
+  const references = new Set(
+    [...directory.matchAll(/^- \[[^\]\n]+\]\((https:\/\/[^)\s]+)\)/gm)].map((match) => match[1]),
+  );
+  for (const url of references) {
+    const target = new URL(url);
+    if (target.origin === canonicalOrigin && !sitemapRoutes.has(target.pathname)) {
+      errors.push(`llms.txt points to an unknown page: ${url}`);
+    }
+  }
+  for (const route of sitemapRoutes) {
+    if ((route === "/" || route.startsWith("/examples/")) && !references.has(canonicalOrigin + route)) {
+      errors.push(`llms.txt needs a Markdown link to ${route}`);
+    }
+  }
+
   for (const route of sitemapRoutes) {
     if (route !== "/" && !linkedRoutes.has(route)) errors.push(`${route}: sitemap page has no internal link from another page`);
   }
