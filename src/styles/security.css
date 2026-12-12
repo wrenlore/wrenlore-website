@@ -1,0 +1,92 @@
+.security { --muted:#57556a; --violet:#514097; --line:#dcd9e7; --paper:#f0eef9; }
+.security :is(h1,h2) { letter-spacing:-.045em; text-wrap:balance; }
+.security h2 { font-size:clamp(1.95rem,3.3vw,2.8rem); margin-bottom:16px; }
+.security h3 { font-size:1.13rem; margin-bottom:8px; letter-spacing:-.02em; }
+.security p { font-size:1rem; line-height:1.62; color:var(--muted); }
+.security a:not(.button) { color:var(--violet); font-weight:550; text-underline-offset:4px; }
+.security a:not(.button):hover,.security details a { text-decoration:underline; }
+.sec-hero,.sec-report { background:var(--wl-bg); color:var(--wl-text); }
+.sec-hero .shell { display:grid; grid-template-columns:1.24fr 1fr; align-items:center; gap:5%; padding-block:clamp(38px,4vw,70px); }
+.sec-hero h1 { font-size:clamp(2.8rem,4.6vw,4.2rem); line-height:1.07; }
+.sec-hero h1 span { color:var(--wl-accent-strong); }
+.sec-hero img { width:100%; height:auto; max-width:475px; justify-self:center; }
+.sec-hero p,.sec-report p { color:#c6c4d2; }
+.sec-hero p { margin-top:20px; font-size:clamp(1rem,1.3vw,1.12rem); max-width:52ch; }
+.sec-actions { margin-top:26px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.sec-actions .button { min-height:46px; gap:9px; font-size:.92rem; }
+.sec-report .sec-actions { gap:22px; }
+.sec-report a:not(.button) { color:var(--wl-accent-strong); font-size:.95rem; }
+.sec-block { padding-block:clamp(48px,5.5vw,80px); scroll-margin-top:68px; }
+.sec-lead { display:grid; grid-template-columns:.94fr 1.06fr; align-items:center; gap:5%; margin-bottom:30px; }
+.sec-lead h2 { margin:0; }
+.access-demo { border:1px solid #d5d2e3; border-radius:10px; background:white; overflow:hidden; }
+.access-bar { display:flex; align-items:center; justify-content:space-between; padding:16px 30px; gap:12px; background:var(--paper); border-bottom:1px solid var(--line); }
+.access-bar > div { display:flex; align-items:center; gap:10px; font-weight:600; }
+.access-bar fieldset { display:flex; gap:4px; }
+.access-bar label { position:relative; flex:auto; cursor:pointer; }
+.access-bar input { position:absolute; opacity:0; width:100%; height:100%; cursor:pointer; }
+.access-bar label span { display:block; text-align:center; font-size:.9rem; color:#4e4b60; font-weight:550; padding:9px 16px; border-radius:7px; transition:background-color .15s,color .15s; }
+.access-bar label:hover span { background:#e2def3; }
+.access-bar input:checked + span { background:var(--violet); color:white; }
+.access-bar input:focus-visible + span { outline:3px solid #7259c4; outline-offset:3px; }
+.access-demo table { table-layout:fixed; width:100%; border-collapse:collapse; text-align:left; font-size:.98rem; }
+.access-demo :is(td,th) { padding:15px 30px; border-bottom:1px solid var(--line); }
+.access-demo th { font-weight:570; }
+.access-demo th:first-child { width:46%; }
+.access-demo thead th { padding-block:12px; font-size:.86rem; color:var(--muted); }
+.access-demo th small { display:block; color:var(--muted); font-weight:400; font-size:.84rem; }
+.access-demo td span { display:flex; align-items:center; gap:7px; color:#226548; }
+.access-demo td b { font-weight:580; }
+.access-demo [data-denied=true] { color:#844130; }
+.access-demo [data-denied=false] .denied,.access-demo [data-denied=true] .allowed { display:none; }
+#access-why { background:#fbfaff; padding:18px 30px; color:#3e356a; font-size:.96rem; min-height:86px; }
+.security .sec-caption { margin:16px 0 0; font-size:.89rem; }
+.sec-white { background:white; border-block:1px solid var(--line); }
+.sec-grid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:8%; }
+.sec-grid > div:first-child > a { display:inline-block; margin-top:20px; }
+.sec-list > div { display:flex; gap:18px; }
+.sec-list > div + div { border-top:1px solid var(--line); margin-top:24px; padding-top:24px; }
+.sec-grid svg,.access-demo svg { flex:none; }
+.sec-list svg,.sec-details svg,.access-bar svg { color:#6250a6; }
+.sec-list p,.sec-details p { font-size:.95rem; }
+.sec-details { border-top:1px solid var(--line); }
+.sec-details details { border-bottom:1px solid var(--line); }
+.sec-details summary { display:flex; cursor:pointer; list-style:none; gap:14px; align-items:center; padding:18px 0; font-size:1.04rem; font-weight:590; }
+.sec-details summary::-webkit-details-marker { display:none; }
+.sec-details summary:after { content:'+'; color:var(--violet); margin-left:auto; font-size:1.3rem; line-height:1; }
+.sec-details details[open] summary:after { content:'−'; }
+.sec-details summary:hover { color:var(--violet); }
+.sec-details p { margin:0 12px 16px 38px; }
+@media (max-width:970px) {
+  .sec-hero .shell { grid-template-columns:1.34fr 1fr; gap:20px; }
+  .sec-hero .button { font-size:.84rem; gap:5px; padding:8px 11px; }
+  .sec-lead,.sec-grid { gap:32px; }
+}
+@media (max-width:760px) {
+  .sec-hero .shell,.sec-lead,.sec-grid { grid-template-columns:1fr; }
+  .sec-hero .shell { gap:22px; padding-block:34px 20px; }
+  .sec-hero h1 { font-size:clamp(2.18rem,8.5vw,3rem); }
+  .sec-hero img { width:min(80%,320px); }
+  .sec-actions { margin-top:20px; gap:8px; }
+  .sec-hero .sec-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .sec-hero .button { text-align:center; line-height:1.35; }
+  .sec-block { padding-block:36px; scroll-margin-top:0; }
+  .sec-lead { gap:12px; margin-bottom:20px; }
+  .access-bar { flex-direction:column; align-items:stretch; padding:15px 10px 10px; }
+  .access-bar > div { padding-left:4px; font-size:.94rem; }
+  .access-bar label span { font-size:.84rem; padding:11px 6px; }
+  .access-demo table { font-size:.86rem; line-height:1.42; }
+  .access-demo :is(td,th) { padding:12px 6px; }
+  .access-demo th:first-child { padding-left:14px; width:42%; }
+  .access-demo th small { font-size:.75rem; margin-top:4px; }
+  .access-demo td span { gap:3px; }
+  #access-why { padding:14px; font-size:.9rem; }
+  .sec-list > div { gap:14px; }
+}
+@media(max-width:425px) {
+  .access-demo td svg { display:none; }
+  .access-bar label span { font-size:.78rem; padding-inline:3px; }
+  .sec-hero .sec-actions { grid-template-columns:1fr; }
+  .sec-actions .button { font-size:.9rem; }
+  .sec-details p { margin-left:0; margin-right:0; }
+}

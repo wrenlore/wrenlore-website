@@ -122,6 +122,15 @@ if (!await exists(sitemapIndexPath)) {
       }
     }
 
+    if (pathname === "/security/") {
+      const report = "https://github.com/wrenlore/wrenlore/security/advisories/new";
+      if (!$(`main a[href="${report}"]`).length) errors.push("Missing private security reporting link");
+      if ($('input[name="token-mode"]').length !== 3 || $('[data-result]').length !== 3) {
+        errors.push("Missing example permissions or pages");
+      }
+      if (!await exists(path.join(distDir, "og/security.png"))) errors.push("Missing security preview");
+    }
+
     const github = $("header a.github-star");
     if (github.length !== 1 || github.attr("href") !== "https://github.com/wrenlore/wrenlore" || !github.text().includes("Star on GitHub")) {
       errors.push(`${pathname}: expected one link to star the main WrenLore repository`);

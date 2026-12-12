@@ -2,8 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-const title = 'Security and Trust | WrenLore';
-const description = 'How WrenLore approaches private deployment, identity, permissions, auditability, dependency maintenance and responsible vulnerability reporting.';
+import { ArrowDown, ArrowUpRight, Check, X, Server, Bot, Cloud, KeyRound, History, Archive, RefreshCw, ShieldCheck } from 'lucide-react';
+import '../styles/security.css';
+
+const title = 'Wiki security, permissions and MCP access | WrenLore';
+const description = 'See what an AI agent can read or edit in WrenLore. Try the permission example, check where data goes and report a security issue privately.';
+const reportUrl = 'https://github.com/wrenlore/wrenlore/security/advisories/new';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -12,20 +16,144 @@ const schema = {
   description,
   about: { '@type': 'SoftwareApplication', name: 'WrenLore' },
 };
+const pages = [
+  { title: 'Release notes', space: 'Project', owner: 'Can edit', reason: 'In scope' },
+  { title: 'Launch budget', space: 'Project', owner: 'Can read', reason: 'Page restriction' },
+  { title: 'Personal notes', space: 'Private', owner: 'Can edit', reason: 'Outside scope' },
+];
+const modes = ['Read only', 'Read and write', 'Revoked'];
+const outcomes = [
+  { values: ['Can read', 'Can read', 'No access'], why: 'Franny can read both project pages. Your token limits this connection to reading, even on pages you can edit.' },
+  { values: ['Can edit', 'Can read', 'No access'], why: 'Franny can edit the release notes. The budget stays read-only because you can only read it. Personal notes are outside the selected space.' },
+  { values: ['No access', 'No access', 'No access'], why: 'WrenLore rejects the next call with this token. Your own access stays the same. Revoking a token cannot recall information a client already received.' },
+];
 ---
-<BaseLayout title={title} description={description} canonical="/security/" schema={schema}>
+<BaseLayout title={title} description={description} canonical="/security/" schema={schema} image="/og/security.png">
   <Header />
-  <main class="shell narrow legal-page">
-    <p class="breadcrumb"><a href="/">WrenLore</a><span>/</span>Security</p><h1>Security and trust</h1>
-    <p class="lead">WrenLore stores operational knowledge and can expose bounded workflows to AI agents. That deserves a concrete security model, including the parts the operator still has to own.</p>
-    <section><h2>Deployment boundary</h2><p>WrenLore runs on infrastructure controlled by the operator and does not require a mandatory WrenLore cloud control plane. The documented stack uses the application, PostgreSQL with pgvector, and Redis. Operators choose the network boundary, reverse proxy, TLS configuration, durable storage and backup location.</p><p>Self-hosting changes who controls the system. It does not harden the host automatically. Operating-system updates, container provenance, secrets, firewall policy, monitoring, log retention, backups and tested recovery remain deployment responsibilities.</p></section>
-    <section><h2>Identity and access</h2><p>WrenLore supports local authentication and SAML configuration. Access is evaluated through workspace roles, spaces and page restrictions. Administrators should connect identity lifecycle to their existing process, remove stale accounts, restrict privileged roles and test access using representative private pages.</p><p>A SAML login is one part of the boundary. The security of the identity provider, session configuration, email service and administrator accounts still matters. WrenLore does not claim that enabling SSO creates compliance certification or removes the need for operational controls.</p></section>
-    <section><h2>Agent and MCP access</h2><p>MCP connections are named and owned by a real user. A connection can be read-only or read/write, can be restricted to selected spaces, can expire, and can be revoked independently. WrenLore stores a hash of the bearer token. The current user, token scope and page permissions are checked when tools run.</p><p>Writes require an expected page revision and a request key, which reduces accidental duplicate edits and catches concurrent changes. Activity is attributed to the user via the named agent connection. MCP V1 deliberately omits deletion, moves, sharing, permission changes, history restoration and arbitrary attachment uploads.</p><p>This is still bearer-token authentication, not an OAuth authorization server. Tokens belong in a client’s secret store and should never be pasted into shared documentation, logs or screenshots.</p></section>
-    <section><h2>AI and data movement</h2><p>Core wiki functions do not require an external AI service. When an operator configures a remote model provider, the content sent for inference crosses the WrenLore deployment boundary and is handled under that provider’s terms and controls. Teams with strict requirements should choose an approved endpoint, use a suitable local model path, or leave AI features disabled.</p><p>Permission-aware retrieval reduces accidental exposure inside WrenLore. It cannot compensate for an insecure model endpoint, a compromised administrator, poor network policy or sensitive material copied elsewhere by an authorised user.</p></section>
-    <section><h2>Auditability and recovery</h2><p>Page revisions, activity history and user-via-agent attribution provide evidence about changes made through the application. They are useful for review and incident investigation. They are not a substitute for infrastructure logs, database backups or an independent recovery process.</p><p>Back up the PostgreSQL data and file storage together, protect backup credentials separately, and test restoration. The supported backup also preserves the deployment configuration and recovery secrets; restore refuses to adopt or overwrite another installation. A backup that has never been restored is an optimistic storage bill. See the <a href="https://github.com/wrenlore/wrenlore/blob/master/docs/OPERATIONS.md">upgrade, backup and recovery guide</a>.</p></section>
-    <section><h2>Dependency and release maintenance</h2><p>The project records public releases and security maintenance in GitHub. Operators should pin a reviewed release or commit, inspect release notes, test upgrades away from production, and keep the surrounding host and proxy stack patched. Public source makes inspection possible; it does not make every deployment secure by default.</p></section>
-    <section><h2>What is not claimed</h2><ul><li>No published SOC 2, ISO 27001 or similar certification is claimed.</li><li>No managed security monitoring, hosted backup service or contractual response SLA is currently sold.</li><li>No blanket air-gap guarantee is made; isolated operation depends on the operator’s identity, mail, model, image and update design.</li><li>No software can promise safety when privileged accounts, hosts or connected clients are compromised.</li></ul></section>
-    <section><h2>Report a vulnerability</h2><p>Do not open a public issue for an undisclosed vulnerability. Use GitHub’s private vulnerability reporting channel and include affected versions, reproduction details and impact where it is safe to do so.</p><a class="button button-secondary" href="https://github.com/wrenlore/wrenlore/security">Open GitHub Security</a> <a class="button button-secondary" href="https://github.com/wrenlore/wrenlore/blob/master/docs/MCP.md">Review the MCP security model</a></section>
+  <main class="security">
+    <section class="sec-hero">
+      <div class="shell">
+        <div>
+          <h1>You decide what your agents <span>can access.</span></h1>
+          <p>Give an agent the project brief and keep your personal notes private. Each connection has an owner, a set of permissions and a way to turn it off.</p>
+          <div class="sec-actions">
+            <a class="button button-primary" href="#permissions">Try the access example <ArrowDown size={16} aria-hidden /></a>
+            <a class="button button-secondary" href={reportUrl}>Report a vulnerability <ArrowUpRight size={16} aria-hidden /></a>
+          </div>
+        </div>
+        <img src="/secure-book.svg" width="540" height="385" alt="" fetchpriority="high" />
+      </div>
+    </section>
+    <section class="shell sec-block" id="permissions">
+      <div class="sec-lead">
+        <h2>What can Franny see?</h2>
+        <p>Suppose you give Franny, your AI agent, an MCP token for the Project space only. Choose a permission level and compare Franny’s access with yours.</p>
+      </div>
+      <div class="access-demo" data-modes={JSON.stringify(outcomes)}>
+        <div class="access-bar">
+          <div><KeyRound size={18} aria-hidden />Franny’s token</div>
+          <fieldset>
+            <legend class="sr-only">Example token permissions</legend>
+            {modes.map((mode, i) => <label><input type="radio" name="token-mode" value={i} checked={i === 0} /><span>{mode}</span></label>)}
+          </fieldset>
+        </div>
+        <div id="access-result" aria-live="polite" aria-atomic="true">
+          <table>
+            <caption class="sr-only">Example access to three wiki pages</caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">You</th><th scope="col">Franny</th></tr></thead>
+            <tbody>{pages.map((page, i) =>
+              <tr>
+                <th scope="row">{page.title}<small>{page.space} space · {page.reason}</small></th>
+                <td>{page.owner}</td>
+                <td><span data-result data-denied={i === 2 ? 'true' : 'false'}>
+                  <Check className="allowed" size={16} aria-hidden /><X className="denied" size={16} aria-hidden />
+                  <b>{outcomes[0].values[i]}</b>
+                </span></td>
+              </tr>)}</tbody>
+          </table>
+          <p id="access-why">{outcomes[0].why}</p>
+        </div>
+      </div>
+      <noscript>In read and write mode, Franny can edit the release notes but can only read the budget. Revocation blocks all new calls with that token.</noscript>
+      <p class="sec-caption">This simulation runs in your browser. It never connects to a workspace. <a href="/docs/mcp/#enable-and-connect">Configure a real connection →</a></p>
+    </section>
+
+    <section class="sec-white" id="data">
+      <div class="shell sec-block sec-grid">
+        <div><h2>Where does your data go?</h2>
+          <p>You host the wiki, its database and its files. You can run the core wiki without an AI provider. What leaves your server depends on the services you connect.</p>
+          <a href="/on-premise-knowledge-base/">Review deployment options →</a>
+        </div>
+        <div class="sec-list">
+          <div><Server aria-hidden /><div><h3>Your installation</h3><p>WrenLore keeps pages in PostgreSQL and attachments in file storage. You choose where to run them and who can reach the server.</p></div></div>
+          <div><Bot aria-hidden /><div><h3>Connected agents</h3><p>When an agent reads a page through MCP, the client receives that content. Check whether the client forwards it to a model or keeps it in logs.</p></div></div>
+          <div><Cloud aria-hidden /><div><h3>Model providers</h3><p>If you configure a remote model, prompts and relevant content sent for inference leave your deployment. Review the provider’s retention terms before sending sensitive material.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell sec-block sec-grid" id="controls">
+      <div><h2>Running a private wiki</h2>
+        <p>WrenLore checks access on each MCP call. You manage the host, user accounts and credentials, and decide how to recover if something goes wrong.</p>
+        <a href="/docs/operations/">Read the operations guide →</a>
+      </div>
+      <div class="sec-details">
+        <details open>
+          <summary><KeyRound aria-hidden />Sign-in and agent tokens</summary>
+          <p>Use local accounts with multi-factor authentication or <a href="/docs/authentication/entra-saml/">configure SAML sign-in</a>. Review workspace roles, space membership and inherited page restrictions when someone changes roles.</p>
+          <p>Create a separate token for each client. Limit it to the spaces it needs, start with read-only access and set an expiry. WrenLore stores a hash of the token. Keep the token itself in a secret store and revoke it if exposed.</p>
+        </details>
+        <details>
+          <summary><History aria-hidden />Edits and accountability</summary>
+          <p>When you change a page while an agent drafts an edit, WrenLore rejects the stale revision. The agent must reread the page before retrying. Reusing the same request key for an identical retry helps prevent duplicate edits.</p>
+          <p><a href="/docs/page-history/">Page history</a> records the owner and the agent connection used to edit. The label identifies the connection. It cannot verify which model actually ran. <a href="/agent-wiki-access/#concurrent-edits">See the conflict test</a>.</p>
+          <p>The <a href="/docs/mcp/#tools">MCP v1 tools</a> do not let an agent delete or move pages, share them, change permissions, restore history or upload attachments.</p>
+        </details>
+        <details>
+          <summary><Archive aria-hidden />Backups and recovery</summary>
+          <p>The Docker installer’s backup includes the database, uploaded files, configuration and secrets. Protect it like a password file. Keep a separate copy and practise a restore on an isolated host.</p>
+          <p>Page history can help recover text. You still need <a href="/docs/operations/">a full backup</a> if you lose the server.</p>
+        </details>
+        <details>
+          <summary><RefreshCw aria-hidden />Updates and infrastructure</summary>
+          <p>Use HTTPS, restrict network access and keep the host and reverse proxy patched. Choose a specific release, read the <a href="https://github.com/wrenlore/wrenlore/releases">release notes</a> and test upgrades before production.</p>
+          <p>Security fixes target the current development branch and latest public release. Support for older releases is best effort.</p>
+        </details>
+        <details>
+          <summary><ShieldCheck aria-hidden />Certifications and service limits</summary>
+          <p>WrenLore makes no SOC 2 or ISO 27001 certification claim. Self-hosting includes no managed monitoring, hosted backups or contractual response time.</p>
+          <p>For an isolated deployment, review every external dependency, including identity, mail, agent clients, model endpoints and updates.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec-report" id="report">
+      <div class="shell sec-block sec-grid">
+        <div><h2>Found a security issue?</h2><p>Please report it privately. Keep sensitive details out of public issues and discussions.</p></div>
+        <div>
+          <p>Include your version, deployment type, steps to reproduce the problem and its likely impact. Remove credentials and private content from logs and screenshots.</p>
+          <div class="sec-actions">
+            <a class="button button-primary" href={reportUrl}>Report privately on GitHub <ArrowUpRight size={16} aria-hidden /></a>
+            <a href="https://github.com/wrenlore/wrenlore/security/policy">Security policy →</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
+<script>
+  const demo = document.querySelector<HTMLElement>('.access-demo')!;
+  const modes: {values: string[]; why: string}[] = JSON.parse(demo.dataset.modes!);
+  function showAccess() {
+    const active = demo.querySelector<HTMLInputElement>('input:checked')!;
+    const outcome = modes[Number(active.value)];
+    demo.querySelectorAll<HTMLElement>('[data-result]').forEach((el, i) => {
+      el.dataset.denied = String(outcome.values[i] === 'No access');
+      el.querySelector('b')!.textContent = outcome.values[i];
+    });
+    demo.querySelector('#access-why')!.textContent = outcome.why;
+  }
+  demo.addEventListener('change', showAccess);
+  showAccess();
+</script>
