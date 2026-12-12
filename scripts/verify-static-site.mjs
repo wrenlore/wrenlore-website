@@ -105,6 +105,23 @@ if (!await exists(sitemapIndexPath)) {
     const h1Count = $("h1").length;
     const robots = $("meta[name=robots]").attr("content")?.toLowerCase() ?? "";
 
+    if (pathname === "/" || pathname.startsWith("/examples/")) {
+      const current = $(".story-nav [aria-current]");
+      if ($(".story-nav a").length !== 3 || current.length !== 1) {
+        errors.push(`${pathname}: expected three examples and one selected workflow`);
+      }
+      if (pathname !== "/" && current.attr("href") !== pathname) {
+        errors.push(`${pathname}: share URL opens a different example`);
+      }
+      if (!$(".story-page").text().includes("Revision 1") || !$(".story-controls").text().includes("Simulation")) {
+        errors.push(`${pathname}: missing initial example page or simulation disclosure`);
+      }
+      const preview = $("meta[property='og:image']").attr("content");
+      if (!preview || !await exists(path.join(distDir, new URL(preview, canonicalOrigin).pathname))) {
+        errors.push(`${pathname}: missing social image`);
+      }
+    }
+
     const github = $("header a.github-star");
     if (github.length !== 1 || github.attr("href") !== "https://github.com/wrenlore/wrenlore" || !github.text().includes("Star on GitHub")) {
       errors.push(`${pathname}: expected one link to star the main WrenLore repository`);

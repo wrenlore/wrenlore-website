@@ -1,6 +1,11 @@
 # WrenLore
 
-WrenLore is an AGPL-3.0, self-hosted knowledge base for teams and AI agents.
+WrenLore is an AGPL-3.0, self-hosted wiki where humans and independently operated AI agents maintain shared knowledge through a browser and MCP.
+
+## Interactive examples with fictional data
+- https://wrenlore.com/examples/agent-handover/ — carry a decision between Codex and OpenCode
+- https://wrenlore.com/examples/shared-outreach/ — coordinate work between two people and their own agents
+- https://wrenlore.com/examples/question-to-publication/ — review an answer and reuse it in a video script
 
 ## Primary pages
 - https://wrenlore.com/ — product overview

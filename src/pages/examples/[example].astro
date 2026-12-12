@@ -1,0 +1,37 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Walkthrough from '../../components/Walkthrough';
+import { examples } from '../../data/examples';
+export function getStaticPaths() {
+  return examples.map((item, start) => ({ params: { example: item.slug }, props: { item, start } }));
+}
+const { item, start } = Astro.props;
+---
+<BaseLayout title={item.title + ' | WrenLore'} description={item.summary} image="/og/shared-knowledge.png">
+  <Header />
+  <main class="shell">
+    <h1>{item.name}</h1>
+    <p>{item.summary} This illustrative simulation runs in your browser with fictional data.</p>
+    <Walkthrough client:load start={start} standalone />
+    <noscript>Enable JavaScript for the simulation, or follow the setup below.</noscript>
+    <section>
+      <h2>Try it with your own wiki</h2>
+      <p>{item.setup}</p>
+      <blockquote>{item.prompt}</blockquote>
+      <a href={item.link}>{item.guide} →</a>
+      <a href="/install/">Install WrenLore →</a>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  main.shell { max-width:1080px; padding-block:clamp(32px,5vw,68px); }
+  h1 { font-size:clamp(2rem,4vw,3rem); margin-bottom:12px; }
+  p { color:#555368; max-width:74ch; }
+  section { border-top:1px solid #d5d3dd; margin-top:32px; padding-top:32px; }
+  h2 { font-size:1.55rem; margin-bottom:14px; }
+  blockquote { max-width:70ch; border-left:3px solid #9586d2; padding-left:20px; margin:22px 0; }
+  a { color:#514198; display:inline-block; margin-right:22px; font-weight:580; }
+</style>
