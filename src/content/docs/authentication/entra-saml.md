@@ -5,7 +5,7 @@ slug: "authentication/entra-saml"
 section: "Identity"
 order: 40
 sourcePath: "docs/SAML_ENTRA_SETUP.md"
-sourceCommit: "9526b84ff012ee6d13da374258c67ee701604d3c"
+sourceCommit: "93351d666b8d9dd311a783667d272aa3aa17dcc5"
 ---
 
 WrenLore can use generated service-provider (SP) values or values from an
