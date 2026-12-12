@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 385" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A locked field journal beneath a constellation</title>
+  <defs>
+    <path id="spark" fill="#ffe1a9" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+    <g id="shoot" stroke="#aca2d8" stroke-width="1.5">
+      <path d="M0 0Q-5-45-48-112"/>
+      <path fill="#4a426c" d="M-42-102Q-76-116-69-153Q-37-136-42-102M-30-81Q-68-77-84-108Q-50-109-30-81M-25-72Q-37-108-15-124Q-2-93-25-72M-12-43Q-53-37-69-66Q-34-71-12-43M-9-33Q-20-70 5-81Q14-54-9-33M-2-14Q-41-3-50-31Q-22-34-2-14"/>
+      <path d="M-41-101L-63-139M-32-82L-67-100M-25-72L-19-110M-12-43L-54-58M-9-34L1-65M-3-14L-40-26"/>
+    </g>
+    <path id="dot" d="M0 0h.1" stroke-width="5" stroke="#dfd5ff"/>
+  </defs>
+  <!-- Night sky -->
+  <circle cx="266" cy="188" r="160" stroke="#494568"/>
+  <circle cx="266" cy="188" r="179" stroke="#7669ab" stroke-dasharray="1 7"/>
+  <ellipse cx="273" cy="192" rx="243" ry="76" transform="rotate(-24 273 192)" stroke="#6b6695" stroke-dasharray="133 6 2 6"/>
+  <path d="M41 160L106 89L156 114L206 39L271 53M318 29L383 85L469 71L501 143L451 183" stroke="#68618b"/>
+  <use href="#spark" x="106" y="89"/><use href="#dot" x="41" y="160"/><use href="#dot" x="156" y="114"/>
+  <use href="#dot" x="206" y="39"/><use href="#dot" x="271" y="53"/><use href="#dot" x="318" y="29"/>
+  <use href="#spark" x="383" y="85"/><use href="#dot" x="469" y="71"/><use href="#spark" x="501" y="143"/>
+  <use href="#dot" x="451" y="183"/><use href="#spark" x="88" y="196"/><use href="#spark" x="434" y="322"/>
+  <path fill="#ffdeb4" d="M407 120a24 24 0 1 0 27 33Q412 154 407 120"/>
+  <path d="M88 115h.1M154 65h.1M65 225h.1M359 39h.1M459 109h.1M270 25h.1M481 193h.1M388 343h.1M119 334h.1M207 354h.1" stroke="#ded3fc" stroke-width="3"/>
+  <use href="#shoot" transform="translate(165 339) rotate(-17) scale(.91)"/>
+  <use href="#shoot" transform="translate(367 332) rotate(9) scale(-1 1.06)"/>
+  <!-- Bound volume, pages and bookmark -->
+  <g transform="rotate(-9 266 195)">
+    <path d="M168 97Q168 76 189 76H353V335H189Q168 335 168 315Z" fill="#63599a" stroke="#c3b9fa" stroke-width="2.5"/>
+    <path d="M183 298H348V327H188Q173 327 173 313Q173 298 183 298" fill="#f3ebff"/>
+    <path d="M189 309H346M183 314H347M198 320H330" stroke="#afa2d3" stroke-width="1.8"/>
+    <path fill="#f5b27d" stroke="#ffdda6" stroke-width="2" d="M212 312V352L228 339L242 352V312Z"/>
+    <path d="M169 314V91Q169 74 188 74H346Q354 74 354 83V290Q354 298 346 298H189Q169 298 169 314Z" fill="#7367ab" stroke="#d7ceff" stroke-width="2.5"/>
+    <path fill="#a79ae4" d="M202 76H345Q352 76 352 84V290Q352 296 345 296H202Z"/>
+    <path d="M219 91H336V280H219ZM195 76V296M175 108H193M175 114H193M175 261H193M175 267H193" stroke="#e9e2ff" stroke-width="2"/>
+    <path d="M262 113H297M262 257H297M235 134L320 238M235 238L320 134" stroke="#e0d6ff" stroke-width="1.6"/>
+    <use href="#spark" x="277" y="113"/><use href="#spark" x="277" y="257"/>
+    <path fill="#625992" stroke="#342e54" stroke-width="2" d="M352 171H373V213H352"/>
+    <path fill="#514778" stroke="#30274e" stroke-width="2" d="M300 161H369Q378 161 378 173V198Q378 210 369 210H300Z"/>
+    <path d="M321 168H370M321 203H370" stroke="#c0b5eb" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="350" cy="185" r="5" fill="#ffc78e"/>
+    <!-- Brass clasp -->
+    <path d="M247 178V154A30 30 0 0 1 307 154V178" stroke="#392e4e" stroke-width="17"/>
+    <path d="M247 178V154A30 30 0 0 1 307 154V178" stroke="#ffe0ad" stroke-width="11"/>
+    <rect x="231" y="163" width="92" height="72" rx="10" fill="#dc946d" stroke="#362f51" stroke-width="3"/>
+    <rect x="231" y="159" width="92" height="68" rx="10" fill="#ffd7a3" stroke="#362f51" stroke-width="3"/>
+    <rect x="237" y="165" width="80" height="56" rx="6" stroke="#fff0d6" stroke-width="2"/>
+    <path fill="#3b304a" d="M273 194a10 10 0 1 1 8 0L285 209H269Z"/>
+    <path d="M247 194h7M300 194h7" stroke="#c68765" stroke-width="2"/>
+  </g>
+</svg>
