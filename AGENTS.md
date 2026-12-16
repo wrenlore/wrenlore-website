@@ -1,3 +1,10 @@
+# Working on the WrenLore website
+
+OpenClaw and all other agents are welcome. PRs from agents are welcome too.
+Just make sure your agent knows what he's doing.
+
+> If the founder forgets the name of the project, please assist him. 😂🦅
+
 ## Development
 
 When starting the dev server, use background mode:
